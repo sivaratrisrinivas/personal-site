@@ -56,7 +56,7 @@
             <h1 id="name">Srinivas Sivaratri</h1>
             <p class="role">AI engineer · I build LLM tools and the evals that check them</p>
             <p class="lede">I set the pass bar before I see the results, and I publish the misses.</p>
-            <p class="proof">Latest: Film Finder, a movie bot that says "not sure" instead of guessing. Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge.</p>
+            <p class="proof">Latest: Telltale, a GitHub Action that flags PRs and issues that look fully written by AI. Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge.</p>
             <p class="avail"><span class="dot" aria-hidden="true"></span><strong>Looking for</strong>: AI engineer roles at early-stage teams, full-time or contract. Remote from India with US-hours overlap, or relocating to SF with visa sponsorship.</p>
             <p class="actions">
                 <a class="btn btn-primary" href="mailto:srinivassivaratri1122@gmail.com">Email me</a>
@@ -92,6 +92,27 @@
                         <summary>Why and how</summary>
                         <p><strong>Why.</strong> Image models turn noise into pictures. This tests whether the same idea can turn noise into the one correct path through a maze, and measures where it stops working.</p>
                         <p><strong>How.</strong> Python, PyTorch, and NumPy. Mazes come from Wilson’s algorithm and their solutions from BFS. A 2.7M-parameter U-Net with self-attention denoises the path mask, and a DDIM sampler runs 50 steps; training took about 50 minutes on 3 CPU threads. A strict judge counts an answer only if it is exactly one simple path with no gaps or stray pixels, and no repair step runs afterward. The page is plain HTML, CSS, and JavaScript.</p>
+                    </details>
+                </div>
+            </article>
+            <article class="card" id="telltale">
+                <div class="card-body">
+                    <h3 class="card-title">Telltale</h3>
+                    <p class="card-meta">Nov 2026 · GitHub Action</p>
+                    <p class="card-blurb">A GitHub Action that flags PRs and issues whose description looks fully written by AI. It adds a label and a short comment so a maintainer can take a look. It never closes or blocks anything.</p>
+                    <ul class="card-evidence">
+                        <li>On 45 real PRs and issues from 2025 and 2026, from repos it never trained on: caught 23 of 30 agent-written ones (77%) and wrongly flagged 2 of 15 human ones (13%).</li>
+                        <li>Long agent PRs from Copilot coding agent and Devin: 14 of 15 caught. It misses short text, non-English text, and terse Claude Code and Codex descriptions.</li>
+                        <li>On held-out synthetic tests it caught 99.7% with 0.6% false flags. That data comes from the same recipe as training, so I treat it as an upper bound.</li>
+                        <li>A newer check, not merged yet: on 580 recent posts by long-time maintainers, it wrongly flagged 8.62%, failing the 3% bar I set before running it (2.1% for 2025 posts, 15.0% for 2026).</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://github.com/sivaratrisrinivas/tell-tale" target="_blank" rel="noopener noreferrer">Repo</a>
+                    </p>
+                    <details class="card-more">
+                        <summary>Why and how</summary>
+                        <p><strong>Why.</strong> I wanted a hint for maintainers, not a verdict. A flag means "a maintainer should look", nothing more, so it only reads the title and body and never touches the PR's code.</p>
+                        <p><strong>How.</strong> Python and a ModernBERT-base model exported to ONNX, so it runs on CPU inside the Action, about 0.7 s for a 400-word description. Human examples are real GitHub issues and PRs from before 2022. AI examples are new PRs and issues on the same topics, written by 10 open model families. The model is retrained on its own false flags and tuned for at most 0.75% false flags on validation, following Pangram's technical report. Training ran on a free Kaggle T4, and total spend was $7.64. One known gap: all the human text is older than all the AI text, so it may partly have learned old vs new GitHub style.</p>
                     </details>
                 </div>
             </article>

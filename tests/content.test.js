@@ -31,7 +31,7 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     const order = ["id=\"work\"", "id=\"open-source\"", "id=\"about\"", "id=\"library\"", "id=\"contact\""].map((s) => home.indexOf(s));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     const cards = [...home.matchAll(/<article class="card" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cards, ["unmaze", "film-finder", "bingo"]);
+    assert.deepEqual(cards, ["unmaze", "telltale", "film-finder", "bingo"]);
     assert.match(home, /<video data-loop muted loop playsinline[^>]*aria-label="The unmaze model starts from noise and sharpens into the one path through an 11x11 maze\."/);
     assert.match(home, /href="https:\/\/sivaratrisrinivas.github.io\/unmaze\/"[^>]*>Watch it solve 30 mazes</);
     for (const f of ["assets/unmaze/unmaze-replay.mp4", "assets/unmaze/unmaze-replay-poster.jpg"]) {
@@ -111,4 +111,16 @@ test("GS-T78: share image, fonts, video and 404", () => {
     for (const f of ["assets/unmaze/unmaze-replay.webm", "assets/unmaze/unmaze-replay.mp4"]) {
         assert.ok(fs.statSync(path.join(root, f)).size < 600 * 1024, f);
     }
+});
+
+test("GS-T85: Telltale card sits after unmaze, links only the public repo, keeps the real-world numbers", () => {
+    const card = home.slice(home.indexOf('id="telltale"'), home.indexOf('id="film-finder"'));
+    assert.match(card, /caught 23 of 30 agent-written ones \(77%\) and wrongly flagged 2 of 15 human ones \(13%\)/);
+    assert.match(card, /14 of 15 caught/);
+    assert.match(card, /so I treat it as an upper bound/);
+    assert.match(card, /A newer check, not merged yet: .*wrongly flagged 8\.62%, failing the 3% bar/);
+    assert.match(home, /<p class="proof">Latest: Telltale, /);
+    const links = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, ["https://github.com/sivaratrisrinivas/tell-tale"]);
+    assert.ok(!/huggingface/i.test(card), "no link to the private model or Space");
 });
