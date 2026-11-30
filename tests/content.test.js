@@ -118,6 +118,8 @@ test("GS-T85: Telltale card sits after unmaze, links only the public repo, keeps
     assert.match(card, /caught 23 of 30 agent-written ones \(77%\) and wrongly flagged 2 of 15 human ones \(13%\)/);
     assert.match(card, /14 of 15 caught/);
     assert.match(card, /so I treat it as an upper bound/);
+    assert.match(card, /A newer check, not merged yet: .*wrongly flagged 8\.62%, failing the 3% bar/);
+    assert.match(home, /<p class="proof">Latest: Telltale, /);
     const links = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(links, ["https://github.com/sivaratrisrinivas/tell-tale"]);
     assert.ok(!/huggingface/i.test(card), "no link to the private model or Space");
