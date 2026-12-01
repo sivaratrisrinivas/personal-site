@@ -23,7 +23,7 @@ cv:
 
     skills:
       - label: AI and LLM
-        details: LLM evaluation, RAG, hybrid retrieval (BM25, RRF, cross-encoder reranking), MCP tools, token-level tracing and replay, LoRA fine-tuning, diffusion models, PyTorch, Hugging Face Transformers, PEFT, sentence-transformers
+        details: LLM evaluation, RAG, hybrid retrieval (BM25, RRF, cross-encoder reranking), MCP tools, token-level tracing and replay, LoRA fine-tuning, diffusion models, PyTorch, Hugging Face Transformers, sentence-transformers
       - label: Languages
         details: Python, TypeScript, Go, JavaScript, SQL, C
       - label: Engineering
