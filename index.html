@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <title>Srinivas Sivaratri | AI engineer (LLM tools and evals)</title>
     <script>
-        /* Theme before first paint: the visitor's saved choice, else the system setting. Shared with /play. */
+        /* Theme before first paint: the visitor's saved choice, else the system setting. */
         (function () {
             var root = document.documentElement, stored = null;
             try { stored = localStorage.getItem("theme"); } catch (e) {}
@@ -43,8 +43,6 @@
         <a class="wordmark" href="./">Srinivas Sivaratri</a>
         <nav class="top-nav" aria-label="Site">
             <a href="#work">Work</a>
-            <a href="#library">Library</a>
-            <a href="play/">Play</a>
             <a href="assets/srinivas-sivaratri-resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
             <a href="mailto:srinivassivaratri1122@gmail.com">Email</a>
             <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark</button>
@@ -211,18 +209,14 @@
             </ul>
         </section>
 
-        <section id="library" aria-labelledby="library-h">
+        <!-- Library is hidden on purpose. To show it again, see docs/library.md. -->
+        <section id="library" aria-labelledby="library-h" hidden>
             <h2 id="library-h" class="section-h">Library</h2>
             <p class="section-sub">Favourites, 2026</p>
             <h3 class="sub-h">Books</h3>
             <div class="lib" data-lib="books"><p>Books: Crime and Punishment (Fyodor Dostoevsky), Outsmart Everyone (Andrew Bustamante), Creative Confidence (Tom Kelley &amp; David Kelley).</p></div>
             <h3 class="sub-h">Films</h3>
             <div class="lib" data-lib="films"><p>Films: Dorothy, Dhurandhar: The Revenge, Obsession, The Odyssey.</p></div>
-        </section>
-
-        <section id="play" aria-labelledby="play-h">
-            <h2 id="play-h" class="section-h">Play</h2>
-            <p><a href="play/">Play the island</a>: a small pixel game with the same work inside.</p>
         </section>
 
         <section id="contact" aria-labelledby="contact-h">

@@ -1,5 +1,5 @@
 /*
- * Home page: theme toggle (shared "theme" key with /play), the Unmaze loop (skipped under reduced
+ * Home page: theme toggle, the Unmaze loop (skipped under reduced
  * motion, so the poster frame shows), and the Library list built from js/favourites.js.
  * Everything here is an enhancement: the page reads fine without it.
  */

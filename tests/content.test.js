@@ -3,13 +3,11 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const Lore = require("../js/lore.js");
 
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const home = read("index.html");
-const play = read("play/index.html");
-const changed = ["index.html", "play/index.html", "404.html", "js/game.js", "css/style.css", "css/home.css", "js/home.js", "js/lore.js", "js/favourites.js"];
+const changed = ["index.html", "404.html", "css/home.css", "js/home.js", "js/favourites.js"];
 
 test("home: the title and headline use the role's own words", () => {
     assert.match(home, /<title>Srinivas Sivaratri \| AI engineer \(LLM tools and evals\)<\/title>/);
@@ -24,7 +22,9 @@ test("home: first screen has the ask, Email me and Résumé, and no game", () =>
     assert.match(intro, /class="btn btn-primary" href="mailto:srinivassivaratri1122@gmail.com">Email me</);
     assert.match(intro, />Résumé</);
     assert.ok(!home.includes("<canvas"), "no game canvas on home");
-    assert.match(home, /href="play\/">Play</);
+    assert.ok(!/href="[^"]*play\/?"/.test(home), "no Play link");
+    assert.ok(!home.includes('id="play"'), "no Play section");
+    assert.ok(!fs.existsSync(path.join(root, "play")), "no /play route");
 });
 
 test("home: work comes first, Unmaze leads with its clip and demo link", () => {
@@ -40,26 +40,15 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     }
 });
 
-test("home: Library holds the 2026 shelf from favourites.js", () => {
-    assert.match(home, /id="library"/);
+test("home: Library stays in the code but is hidden and out of the nav", () => {
+    assert.match(home, /<section id="library"[^>]*\shidden>/);
+    assert.ok(!home.includes('href="#library"'), "no Library nav link");
     assert.match(home, /data-lib="books"/);
     assert.match(home, /data-lib="films"/);
     assert.ok(home.indexOf("js/favourites.js") < home.indexOf("js/home.js"));
 });
 
-test("play: the island moved to /play and still loads everything", () => {
-    assert.match(play, /<canvas id="world"/);
-    for (const s of ["maze", "lore", "world", "art", "favourites", "favourites-view", "game"]) {
-        assert.ok(play.includes(`src="../js/${s}.js"`), s);
-    }
-    assert.match(play, /href="\.\.\/css\/style.css"/);
-    assert.match(play, /class="brand" href="\.\.\/"/);
-    assert.deepEqual(Object.keys(Lore.SPOTS).slice(0, 4), ["unmaze", "bingo", "better-auth", "go-ethereum"]);
-    assert.match(play, /id="btn-intro-back" href="\.\.\/">Back to the work</);
-    assert.match(play, /class="btn btn-ghost btn-back" href="\.\.\/">← Work</);
-});
-
-for (const [name, html] of [["home", home], ["play", play]]) {
+for (const [name, html] of [["home", home]]) {
     test(`${name}: better-auth credit matches the GitHub record`, () => {
         assert.ok(!html.includes("Maintainers adopted the approach"));
         assert.match(html, /A maintainer closed it in favour of their own fix/);
@@ -87,7 +76,7 @@ test("copy rules across the changed files", () => {
 });
 
 test("GS-T78: share image, fonts, video and 404", () => {
-    for (const html of [home, play]) {
+    for (const html of [home]) {
         assert.match(html, /content="https:\/\/srinivassivaratri.is-a.dev\/assets\/og-image.png\?v=2" property="og:image"|property="og:image" content="https:\/\/srinivassivaratri.is-a.dev\/assets\/og-image.png\?v=2"/);
         assert.ok(html.includes('assets/og-image.png?v=2" name="twitter:image"') || html.includes('name="twitter:image" content="https://srinivassivaratri.is-a.dev/assets/og-image.png?v=2"'));
         assert.ok(html.includes("Srinivas Sivaratri, AI engineer. I build LLM tools and the evals that check them."), "og alt");
@@ -104,7 +93,7 @@ test("GS-T78: share image, fonts, video and 404", () => {
     const nf = read("404.html");
     assert.match(nf, /<h1>Nothing here\.<\/h1>/);
     assert.match(nf, /href="\/">See the work</);
-    assert.match(nf, /href="\/play\/">Play the island</);
+    assert.ok(!nf.includes("/play/"));
     const og = fs.readFileSync(path.join(root, "assets/og-image.png"));
     assert.equal(og.readUInt32BE(16), 1200);
     assert.equal(og.readUInt32BE(20), 630);

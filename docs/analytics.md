@@ -7,7 +7,7 @@ headers and inserts one row into the `hits` table of the Supabase project `portf
 | Column | Meaning |
 | --- | --- |
 | `ts` | Time of the visit, stored as UTC (`timestamptz`) |
-| `path` | Page, for example `/` or `/play/` |
+| `path` | Page, for example `/` |
 | `referrer` | Referrer URL as the browser sends it. Most sites send only their origin |
 | `referrer_host` | Host of the referrer |
 | `ref` | The `?ref=<tag>` value, see [tagged-links.md](tagged-links.md) |

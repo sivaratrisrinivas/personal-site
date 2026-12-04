@@ -4,11 +4,8 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const F = require("../js/favourites.js");
-const L = require("../js/lore.js");
-const IW = require("../js/world.js");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "play", "index.html"), "utf8");
 const isUrl = (u) => /^https:\/\/[^\s]+$/.test(u);
 
 test("books carry title, author, progress in [0,1], label and sourced facts", () => {
@@ -41,20 +38,6 @@ test("stored images exist on disk with a licence and attribution", () => {
     const dir = path.join(root, "assets/favourites");
     const listed = new Set(F.BOOKS.filter((b) => b.image).map((b) => path.basename(b.image.src)));
     fs.readdirSync(dir).forEach((f) => assert.ok(listed.has(f), "unlisted asset " + f));
-});
-
-test("Reading Room and Picture House are places with buildings, codex hosts and reachable doors", () => {
-    ["reading", "pictures"].forEach((id) => {
-        assert.ok(L.SPOTS[id], id);
-        assert.ok(html.includes('data-spot="' + id + '"'), "codex section " + id);
-        assert.ok(html.includes('data-fav-host="' + id + '"'), "render host " + id);
-    });
-    const w = IW.build();
-    assert.ok(w.buildings.find((b) => b.id === "reading" && b.kind === "readingroom"));
-    assert.ok(w.buildings.find((b) => b.id === "pictures" && b.kind === "picturehouse"));
-    assert.ok(html.includes('id="index-favourites"'));
-    assert.ok(html.indexOf("js/favourites-view.js") < html.indexOf("js/game.js"), "view loads before game");
-    assert.ok(!html.includes("hud-stats"), "no progress counters in the header");
 });
 
 test("progress text marks approximate values", () => {
