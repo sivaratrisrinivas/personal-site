@@ -20,10 +20,10 @@ function req(body, headers) {
 
 test("api/hit: builds a row with ref, referrer, country and a decoded city", () => {
     const row = handler.buildRow(req(
-        { path: "/play/", referrer: "https://www.linkedin.com/feed/#x", ref: "Ava-Labs" },
+        { path: "/", referrer: "https://www.linkedin.com/feed/#x", ref: "Ava-Labs" },
         { "x-vercel-ip-country": "in", "x-vercel-ip-city": "Navi%20Mumbai" }));
     assert.deepEqual(row, {
-        path: "/play/", ref: "ava-labs", country: "IN", city: "Navi Mumbai",
+        path: "/", ref: "ava-labs", country: "IN", city: "Navi Mumbai",
         referrer: "https://www.linkedin.com/feed/", referrer_host: "www.linkedin.com",
     });
 });
@@ -90,10 +90,10 @@ test("js/track.js: captures ?ref= for each tag and posts to /api/hit", () => {
     }
 });
 
-test("js/track.js: the tag follows the visitor to /play within the tab, bad tags are dropped", () => {
+test("js/track.js: the tag follows the visitor within the tab, bad tags are dropped", () => {
     const store = {};
     runClient({ search: "?utm=1&ref=Fal", store });
-    assert.equal(runClient({ search: "", pathname: "/play/", store }).body.ref, "fal");
+    assert.equal(runClient({ search: "", pathname: "/", store }).body.ref, "fal");
     assert.equal(runClient({ search: "?ref=<b>", store: {} }).body.ref, null);
     assert.equal(runClient({ search: "", store: {} }).body.ref, null);
 });
@@ -108,7 +108,6 @@ test("js/track.js: silent on localhost and when sendBeacon throws", () => {
 
 test("pages load the beacon async, and the tag docs list every tag with a full link", () => {
     assert.match(read("index.html"), /<script async src="js\/track\.js"><\/script>/);
-    assert.match(read("play/index.html"), /<script async src="\.\.\/js\/track\.js"><\/script>/);
     const doc = read("docs/tagged-links.md");
     for (const tag of TAGS) assert.ok(doc.includes("https://srinivassivaratri.is-a.dev/?ref=" + tag), tag);
     assert.ok(!/[—–]/.test(doc + read("docs/analytics.md")), "no em dashes");

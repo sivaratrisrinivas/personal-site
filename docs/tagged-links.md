@@ -15,7 +15,7 @@ identity: the site never learns who a visitor is, only which link they used.
 | `supabase` | https://srinivassivaratri.is-a.dev/?ref=supabase |
 | `concentrate-ai` | https://srinivassivaratri.is-a.dev/?ref=concentrate-ai |
 
-The same tag works on any page, for example https://srinivassivaratri.is-a.dev/play/?ref=fal.
+The tag survives in-page links like `#work`.
 
 ## Rules for a tag
 
@@ -23,8 +23,7 @@ The same tag works on any page, for example https://srinivassivaratri.is-a.dev/p
   logged with no tag.
 - It is case-insensitive (`?ref=Fal` is stored as `fal`).
 - It does not change the page. An unknown or missing tag loads the same site.
-- The tag is kept for the browser tab session, so a visitor who lands on `/?ref=fal` and then opens
-  `/play/` is logged on both pages with `fal`.
+- The tag is kept for the browser tab session, so later pages in the same tab are logged with the same tag.
 - To add a tag, just use it in a link. There is nothing to register.
 
 ## What each visit records
