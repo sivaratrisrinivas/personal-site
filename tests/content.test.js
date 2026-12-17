@@ -31,7 +31,7 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     const order = ["id=\"work\"", "id=\"open-source\"", "id=\"about\"", "id=\"library\"", "id=\"contact\""].map((s) => home.indexOf(s));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     const cards = [...home.matchAll(/<article class="card" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cards, ["unmaze", "telltale", "film-finder", "bingo"]);
+    assert.deepEqual(cards, ["unmaze", "detour", "film-finder", "bingo"]);
     assert.match(home, /<video data-loop muted loop playsinline[^>]*aria-label="The unmaze model starts from noise and sharpens into the one path through an 11x11 maze\."/);
     assert.match(home, /href="https:\/\/sivaratrisrinivas.github.io\/unmaze\/"[^>]*>Watch it solve 30 mazes</);
     for (const f of ["assets/unmaze/unmaze-replay.mp4", "assets/unmaze/unmaze-replay-poster.jpg"]) {
@@ -102,14 +102,19 @@ test("GS-T78: share image, fonts, video and 404", () => {
     }
 });
 
-test("GS-T85: Telltale card sits after unmaze, links only the public repo, keeps the real-world numbers", () => {
-    const card = home.slice(home.indexOf('id="telltale"'), home.indexOf('id="film-finder"'));
-    assert.match(card, /caught 23 of 30 agent-written ones \(77%\) and wrongly flagged 2 of 15 human ones \(13%\)/);
-    assert.match(card, /14 of 15 caught/);
-    assert.match(card, /so I treat it as an upper bound/);
-    assert.match(card, /A newer check, not merged yet: .*wrongly flagged 8\.62%, failing the 3% bar/);
-    assert.match(home, /<p class="proof">Latest: Telltale, /);
+test("Detour card sits after unmaze in Telltale's old place, with its clip, live link and honest numbers", () => {
+    const card = home.slice(home.indexOf('id="detour"'), home.indexOf('id="film-finder"'));
+    assert.ok(!/telltale|tell-tale/i.test(home), "Telltale is off the page");
+    assert.match(home, /<p class="proof">Latest: Detour, /);
+    assert.match(card, /<video data-loop muted loop playsinline preload="none" poster="assets\/detour\/detour-replay-poster.jpg"/);
+    assert.match(card, /detour-replay.webm" type="video\/webm"/);
+    assert.match(card, /it follows the request 67\.7% and 66\.0% of the time/);
+    assert.match(card, /so the search is the ceiling, not a rival/);
+    assert.match(card, /One try alone follows only about 40%/);
     const links = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(links, ["https://github.com/sivaratrisrinivas/tell-tale"]);
-    assert.ok(!/huggingface/i.test(card), "no link to the private model or Space");
+    assert.deepEqual(links, ["https://detour.lowkey-srinivas.workers.dev", "https://github.com/sivaratrisrinivas/detour"]);
+    for (const f of ["assets/detour/detour-replay.webm", "assets/detour/detour-replay.mp4", "assets/detour/detour-replay-poster.jpg"]) {
+        const size = fs.statSync(path.join(root, f)).size;
+        assert.ok(size > 0 && size < 600 * 1024, `${f} is light`);
+    }
 });
