@@ -31,7 +31,7 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     const order = ["id=\"work\"", "id=\"open-source\"", "id=\"about\"", "id=\"library\"", "id=\"contact\""].map((s) => home.indexOf(s));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     const cards = [...home.matchAll(/<article class="card" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cards, ["unmaze", "are-you-leaving", "in-the-way", "bingo"]);
+    assert.deepEqual(cards, ["unmaze", "are-you-leaving", "in-the-way", "turn-one", "bingo"]);
     assert.match(home, /<video data-loop muted loop playsinline[^>]*aria-label="The unmaze model starts from noise and sharpens into the one path through an 11x11 maze\."/);
     assert.match(home, /href="https:\/\/sivaratrisrinivas.github.io\/unmaze\/"[^>]*>Watch it solve 30 mazes</);
     for (const f of ["assets/unmaze/unmaze-replay.mp4", "assets/unmaze/unmaze-replay-poster.jpg"]) {
@@ -108,10 +108,4 @@ test("removed projects and their assets stay off the site", () => {
     assert.ok(!fs.existsSync(path.join(root, "assets", "detour")));
     assert.ok(!/telltale|tell-tale/i.test(home), "Telltale is off the page");
     assert.match(home, /<p class="proof">Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge\.<\/p>/);
-});
-
-test("work grid: Unmaze and the final Bingo card span both columns", () => {
-    const css = read("css/home.css");
-    assert.match(css, /#unmaze \{ grid-column: 1 \/ -1;/);
-    assert.match(css, /#bingo \{ grid-column: 1 \/ -1; \}/);
 });

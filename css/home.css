@@ -83,12 +83,12 @@ h1 { font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -0
 .card:hover { border-color: color-mix(in srgb, var(--faint) 60%, var(--line)); }
 /* Unmaze is the feature card: clip and text side by side, the other cards share the rows below. */
 #unmaze { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
-#bingo { grid-column: 1 / -1; }
 #unmaze .card-media video { border-bottom: 0; border-right: 1px solid var(--line); }
 .card-media video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #10153f; border-bottom: 1px solid var(--line); }
 /* The game demos are widescreen and have captions, so show the whole frame. */
 #are-you-leaving .card-media video,
-#in-the-way .card-media video { aspect-ratio: 16 / 9; object-fit: contain; }
+#in-the-way .card-media video,
+#turn-one .card-media video { aspect-ratio: 16 / 9; object-fit: contain; }
 .card-body { padding: 1rem 1.1rem 1.1rem; }
 .card-title { font-size: 1rem; font-weight: 600; }
 .card-meta { margin-top: 0.1rem; }
