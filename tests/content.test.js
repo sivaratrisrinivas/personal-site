@@ -31,7 +31,7 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     const order = ["id=\"work\"", "id=\"open-source\"", "id=\"about\"", "id=\"library\"", "id=\"contact\""].map((s) => home.indexOf(s));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     const cards = [...home.matchAll(/<article class="card" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cards, ["unmaze", "are-you-leaving", "in-the-way", "detour", "film-finder", "bingo"]);
+    assert.deepEqual(cards, ["unmaze", "are-you-leaving", "in-the-way", "bingo"]);
     assert.match(home, /<video data-loop muted loop playsinline[^>]*aria-label="The unmaze model starts from noise and sharpens into the one path through an 11x11 maze\."/);
     assert.match(home, /href="https:\/\/sivaratrisrinivas.github.io\/unmaze\/"[^>]*>Watch it solve 30 mazes</);
     for (const f of ["assets/unmaze/unmaze-replay.mp4", "assets/unmaze/unmaze-replay-poster.jpg"]) {
@@ -55,12 +55,11 @@ for (const [name, html] of [["home", home]]) {
         assert.match(html, /My PR #5973/);
         assert.match(html, /Maintainer's fix #5998/);
     });
-    test(`${name}: contact line and Film Finder wording`, () => {
+    test(`${name}: contact line and open source`, () => {
         assert.match(html, /<a href="mailto:srinivassivaratri1122@gmail.com">Email me<\/a>, I reply within a day\./);
         assert.ok(!html.includes("Say hi"));
         assert.ok(!/live Telegram bot/i.test(html));
         assert.ok(!html.includes("Try the bot"));
-        assert.match(html, /Cerebras x Kimi hackathon · Telegram bot</);
         for (const n of ["#7561", "#1475", "#1517", "#10700", "#10702", "#10704"]) assert.ok(html.includes(n), n);
     });
 }
@@ -81,7 +80,6 @@ test("GS-T78: share image, fonts, video and 404", () => {
         assert.ok(html.includes('assets/og-image.png?v=2" name="twitter:image"') || html.includes('name="twitter:image" content="https://srinivassivaratri.is-a.dev/assets/og-image.png?v=2"'));
         assert.ok(html.includes("Srinivas Sivaratri, AI engineer. I build LLM tools and the evals that check them."), "og alt");
         assert.ok(!html.includes("Practical systems"));
-        assert.ok(html.includes("Telegram bot (runs on demand)"));
         assert.ok(html.includes("X (Twitter)"));
         assert.ok(html.includes('unmaze-replay.webm" type="video/webm"'));
     }
@@ -102,19 +100,18 @@ test("GS-T78: share image, fonts, video and 404", () => {
     }
 });
 
-test("Detour card in Telltale's old place, with its clip, live link and honest numbers", () => {
-    const card = home.slice(home.indexOf('id="detour"'), home.indexOf('id="film-finder"'));
-    assert.ok(!/telltale|tell-tale/i.test(home), "Telltale is off the page");
-    assert.match(home, /<p class="proof">Latest: Detour, /);
-    assert.match(card, /<video data-loop muted loop playsinline preload="none" poster="assets\/detour\/detour-replay-poster.jpg"/);
-    assert.match(card, /detour-replay.webm" type="video\/webm"/);
-    assert.match(card, /it follows the request 67\.7% and 66\.0% of the time/);
-    assert.match(card, /so the search is the ceiling, not a rival/);
-    assert.match(card, /One try alone follows only about 40%/);
-    const links = [...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(links, ["https://detour.lowkey-srinivas.workers.dev", "https://github.com/sivaratrisrinivas/detour"]);
-    for (const f of ["assets/detour/detour-replay.webm", "assets/detour/detour-replay.mp4", "assets/detour/detour-replay-poster.jpg"]) {
-        const size = fs.statSync(path.join(root, f)).size;
-        assert.ok(size > 0 && size < 600 * 1024, `${f} is light`);
+test("removed projects and their assets stay off the site", () => {
+    const files = ["index.html", "404.html", "css/home.css", "js/home.js", "js/favourites.js", "js/track.js", "README.md"];
+    for (const f of files) {
+        assert.ok(!/film[\s_-]*finder|detour|kimi_filmfinder|lowkey-srinivas\.workers\.dev/i.test(read(f)), f);
     }
+    assert.ok(!fs.existsSync(path.join(root, "assets", "detour")));
+    assert.ok(!/telltale|tell-tale/i.test(home), "Telltale is off the page");
+    assert.match(home, /<p class="proof">Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge\.<\/p>/);
+});
+
+test("work grid: Unmaze and the final Bingo card span both columns", () => {
+    const css = read("css/home.css");
+    assert.match(css, /#unmaze \{ grid-column: 1 \/ -1;/);
+    assert.match(css, /#bingo \{ grid-column: 1 \/ -1; \}/);
 });

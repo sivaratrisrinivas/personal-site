@@ -54,7 +54,7 @@
             <h1 id="name">Srinivas Sivaratri</h1>
             <p class="role">AI engineer · I build LLM tools and the evals that check them</p>
             <p class="lede">I set the pass bar before I see the results, and I publish the misses.</p>
-            <p class="proof">Latest: Detour, a small diffusion model that draws routes on real city streets, right in your browser. Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge.</p>
+            <p class="proof">Best: unmaze, 4,990 of 5,000 unseen mazes solved under a strict judge.</p>
             <p class="avail"><span class="dot" aria-hidden="true"></span><strong>Looking for</strong>: AI engineer roles at early-stage teams, full-time or contract. Remote from India with US-hours overlap, or relocating to SF with visa sponsorship.</p>
             <p class="actions">
                 <a class="btn btn-primary" href="mailto:srinivassivaratri1122@gmail.com">Email me</a>
@@ -137,55 +137,6 @@
                     <details class="card-more">
                         <summary>How</summary>
                         <p>Vite and Three.js, with the crowd simulation written in C and compiled to WebAssembly. Each run happens in a browser worker, and a shared link carries the room and the obstacles.</p>
-                    </details>
-                </div>
-            </article>
-            <article class="card" id="detour">
-                <figure class="card-media">
-                    <video data-loop muted loop playsinline preload="none" poster="assets/detour/detour-replay-poster.jpg" width="360" height="360" aria-label="On real Malleshwaram streets, the Detour model starts by lighting most of the map and narrows to a route between two points over 25 steps.">
-                        <source src="assets/detour/detour-replay.webm" type="video/webm" />
-                        <source src="assets/detour/detour-replay.mp4" type="video/mp4" />
-                    </video>
-                    <figcaption class="sr-only">On real Malleshwaram streets, the Detour model starts by lighting most of the map and narrows to a route between two points over 25 steps.</figcaption>
-                </figure>
-                <div class="card-body">
-                    <h3 class="card-title">Detour</h3>
-                    <p class="card-meta">Dec 2026 · web app · solo</p>
-                    <p class="card-blurb">Tap two points on a real city map, say what kind of route you want ("avoid the busy road"), and a small diffusion model draws it, starting from noise. It runs in your browser, and you can watch it light up several roads before it settles.</p>
-                    <ul class="card-evidence">
-                        <li>On 1,100 trips in 11 areas it never trained on, from Hyderabad to Paris: best of 4 tries gives a route the strict judge accepts about 97% of the time, at a median length about the same as the shortest.</li>
-                        <li>Asked for quiet streets or main roads, it follows the request 67.7% and 66.0% of the time. A shortest-path search with the same weights follows it 100%, so the search is the ceiling, not a rival.</li>
-                        <li>One try alone follows only about 40%. The model hedges: it lights two or three parallel routes, and the judge's walk through them takes the plain short way. Keeping the best of 4 tries was the fix, for 4 times the compute.</li>
-                    </ul>
-                    <p class="card-links">
-                        <a href="https://detour.lowkey-srinivas.workers.dev" target="_blank" rel="noopener noreferrer">Try it live</a>
-                        <a href="https://github.com/sivaratrisrinivas/detour" target="_blank" rel="noopener noreferrer">Repo</a>
-                    </p>
-                    <details class="card-more">
-                        <summary>Why and how</summary>
-                        <p><strong>Why.</strong> unmaze showed that the noise-to-picture idea behind image models can solve a maze. Detour tests it on real city streets, with a preference to follow, and measures how close it gets to an exact search and how it fails.</p>
-                        <p><strong>How.</strong> Python, PyTorch, ONNX Runtime Web, and Cloudflare Workers. OpenStreetMap streets become a 64×64 picture of a 960 m square (15 m per pixel), with main roads as a second layer. A 3.0M-parameter U-Net denoises the route over 25 DDIM steps, given the streets, the two points and the preference. It trained on 20,000 trips from Bengaluru, Mumbai, Delhi, Chennai, Chicago, Los Angeles and Houston, in 1 h 56 min on a 4-core CPU, and the page runs the 12 MB model in the browser. A strict judge accepts a route only if every lit pixel is a street and the two points are joined, with no repair. A typed request goes to Llama 3.3 70B on Workers AI, which picks one of three preferences: 95.9% right on 97 test requests, vs 66% for keyword rules. Forcing its JSON mode had made it answer "any" for nearly everything, so the prompt asks for JSON instead. The clip shows the model's real steps, drawn in the page's style.</p>
-                    </details>
-                </div>
-            </article>
-            <article class="card" id="film-finder">
-                <div class="card-body">
-                    <h3 class="card-title">Film Finder</h3>
-                    <p class="card-meta">Nov 2026 · Cerebras x Kimi hackathon · Telegram bot</p>
-                    <p class="card-blurb">A Telegram bot for "what's that movie" questions. You describe a film you half remember, and it gives the title, asks one question, or says it's not sure.</p>
-                    <ul class="card-evidence">
-                        <li>On 100 older solved r/tipofmytongue posts: right first answer 41% (about 40 of 97 scored), confidently wrong 14%, the rest asked a question or said not sure.</li>
-                        <li>On 13 posts written after the model's training data: 1 right. The old-post score is likely helped by memory, so I report both.</li>
-                        <li>Same model and prompt, median of 5 runs: 293 tokens/s on Cerebras vs 192 and 44 on two GPU hosts. On this short task one GPU host still finished first, because Kimi wrote more reasoning tokens on Cerebras.</li>
-                    </ul>
-                    <p class="card-links">
-                        <a href="https://t.me/kimi_filmfinder_bot" target="_blank" rel="noopener noreferrer">Telegram bot (runs on demand)</a>
-                        <a href="https://github.com/sivaratrisrinivas/film-finder" target="_blank" rel="noopener noreferrer">Repo</a>
-                    </p>
-                    <details class="card-more">
-                        <summary>Why and how</summary>
-                        <p><strong>Why.</strong> A wrong answer is worse than no answer. I wanted a bot that only answers when its guess survives a check against your clues.</p>
-                        <p><strong>How.</strong> Python, Kimi K3.1 Pro on Cerebras, an MCP tool inside the OpenClaw harness, TMDB and Wikipedia search. Kimi pulls clues out of your message, the search returns real candidates, and a second Kimi call checks up to 10 of them against your clues. It can only pick a film the search returned, so it can't invent one.</p>
                     </details>
                 </div>
             </article>
