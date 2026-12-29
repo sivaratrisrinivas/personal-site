@@ -93,6 +93,53 @@
                     </details>
                 </div>
             </article>
+            <article class="card" id="are-you-leaving">
+                <figure class="card-media">
+                    <video data-loop muted loop playsinline preload="none" poster="assets/are-you-leaving/are-you-leaving-demo-poster.jpg" width="1280" height="720" aria-label="A red car follows shoppers through a full Costco parking lot, uses its blinker against rival drivers and takes an open spot.">
+                        <source src="assets/are-you-leaving/are-you-leaving-demo.mp4" type="video/mp4" />
+                    </video>
+                    <figcaption class="sr-only">A red car follows shoppers through a full Costco parking lot, uses its blinker against rival drivers and takes an open spot.</figcaption>
+                </figure>
+                <div class="card-body">
+                    <h3 class="card-title">Are You Leaving?</h3>
+                    <p class="card-meta">Dec 2026 · 12 Days of Astra · 3D browser game</p>
+                    <p class="card-blurb">You have 90 seconds to park at Costco on a Saturday, and all 48 stalls are full. Creep behind a shopper and watch for the double headlight flash that shows which car is theirs. I built it locally with Codex on GPT-6.3 Astra.</p>
+                    <ul class="card-evidence">
+                        <li>Each visit has a 15% chance of a trunk drop: the shopper puts the groceries in the car and walks back inside.</li>
+                        <li>Signaling early can make a cautious rival back off, but it also tells them which stall you want.</li>
+                        <li>Daily Solo puts you against five AI drivers, and you can share a link that replays your run as a ghost. Live rooms fit 2 to 8 players.</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://are-you-leaving.vercel.app" target="_blank" rel="noopener noreferrer">Try it live</a>
+                        <a href="https://github.com/sivaratrisrinivas/are-you-leaving" target="_blank" rel="noopener noreferrer">Repo</a>
+                    </p>
+                    <details class="card-more">
+                        <summary>How</summary>
+                        <p>Next.js, TypeScript and Three.js, with Supabase Realtime for live rooms across devices. Ghost recordings are compressed into the URL itself, so nothing is uploaded.</p>
+                    </details>
+                </div>
+            </article>
+            <article class="card" id="in-the-way">
+                <!-- In the Way demo video slot: replace this comment with the markup in docs/in-the-way-video.md -->
+                <div class="card-body">
+                    <h3 class="card-title">In the Way</h3>
+                    <p class="card-meta">Dec 2026 · 12 Days of Astra · 3D puzzle</p>
+                    <p class="card-blurb">Get 200 panicked people out through one narrow exit. You can put things in their way, but you can't widen the door. I built it locally with Codex on GPT-6.3 Astra.</p>
+                    <ul class="card-evidence">
+                        <li>In Nightclub, one concrete pillar 1.5 m in front of the door cuts evacuation from 53.366 seconds to 37.386 seconds, saving 15.98 seconds. Other seeds and layouts can give different results.</li>
+                        <li>Built on the Helbing, Farkas and Vicsek social-force model and its faster-is-slower effect, with split-screen replays to compare layouts.</li>
+                        <li>5 campaign rooms, a Daily Puzzle and share links for layouts.</li>
+                    </ul>
+                    <p class="card-links">
+                        <a href="https://in-the-way-delta.vercel.app" target="_blank" rel="noopener noreferrer">Try it live</a>
+                        <a href="https://github.com/sivaratrisrinivas/in-the-way" target="_blank" rel="noopener noreferrer">Repo</a>
+                    </p>
+                    <details class="card-more">
+                        <summary>How</summary>
+                        <p>Vite and Three.js, with the crowd simulation written in C and compiled to WebAssembly. Each run happens in a browser worker, and a shared link carries the room and the obstacles.</p>
+                    </details>
+                </div>
+            </article>
             <article class="card" id="detour">
                 <figure class="card-media">
                     <video data-loop muted loop playsinline preload="none" poster="assets/detour/detour-replay-poster.jpg" width="360" height="360" aria-label="On real Malleshwaram streets, the Detour model starts by lighting most of the map and narrows to a route between two points over 25 steps.">
