@@ -31,7 +31,7 @@ test("home: work comes first, Unmaze leads with its clip and demo link", () => {
     const order = ["id=\"work\"", "id=\"open-source\"", "id=\"about\"", "id=\"library\"", "id=\"contact\""].map((s) => home.indexOf(s));
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     const cards = [...home.matchAll(/<article class="card" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cards, ["unmaze", "detour", "film-finder", "bingo"]);
+    assert.deepEqual(cards, ["unmaze", "are-you-leaving", "in-the-way", "detour", "film-finder", "bingo"]);
     assert.match(home, /<video data-loop muted loop playsinline[^>]*aria-label="The unmaze model starts from noise and sharpens into the one path through an 11x11 maze\."/);
     assert.match(home, /href="https:\/\/sivaratrisrinivas.github.io\/unmaze\/"[^>]*>Watch it solve 30 mazes</);
     for (const f of ["assets/unmaze/unmaze-replay.mp4", "assets/unmaze/unmaze-replay-poster.jpg"]) {
@@ -102,7 +102,7 @@ test("GS-T78: share image, fonts, video and 404", () => {
     }
 });
 
-test("Detour card sits after unmaze in Telltale's old place, with its clip, live link and honest numbers", () => {
+test("Detour card in Telltale's old place, with its clip, live link and honest numbers", () => {
     const card = home.slice(home.indexOf('id="detour"'), home.indexOf('id="film-finder"'));
     assert.ok(!/telltale|tell-tale/i.test(home), "Telltale is off the page");
     assert.match(home, /<p class="proof">Latest: Detour, /);
