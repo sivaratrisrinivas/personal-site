@@ -54,24 +54,12 @@ cv:
         summary: Research project, solo | Python, PyTorch, NumPy
         highlights:
           - Solved 4,990 of 5,000 fresh 11x11 mazes it had never seen (99.8%), then audited the number. On a maze style it never trained on it solves 66%. Retraining on mixed styles reached 88%, below the 90% bar I set before training, so I kept the original model and wrote down why.
-      - name: '[Film Finder](https://github.com/sivaratrisrinivas/film-finder)'
-        date: '[repo](https://github.com/sivaratrisrinivas/film-finder) | Nov 2026'
-        summary: Cerebras x Kimi hackathon | Python, Kimi K3.1 Pro, MCP
-        highlights:
-          - A Telegram bot for "what's that movie" questions that names a film, asks one question, or says it is not sure. An MCP search tool returns real candidates and a second Kimi call checks them against the clues, so it cannot invent a film.
-          - 'On 100 older r/tipofmytongue posts: right first 41%, confidently wrong 14%. On 13 posts newer than the model''s training data: 1 right, so I report both. 293 tokens/s on Cerebras vs 192 and 44 on two GPU hosts (median of 5 runs).'
       - name: '[Bingo](https://github.com/sivaratrisrinivas/Bingo)'
         date: '[repo](https://github.com/sivaratrisrinivas/Bingo)'
         summary: Python, NLTK, sentence-transformers, CLIP, Gemini
         highlights:
           - Built a command-line movie search over 5,000 films during Boot.dev's RAG course, then my own 834-query eval. Reranked RRF found the target in the top 10 91.6% of the time vs 86.3% for BM25, and plain RRF lost to BM25 alone.
           - Rewrote BM25 to score from precomputed term statistics, cutting p95 latency from 3.4 s to 5 ms.
-      - name: '[Detour](https://github.com/sivaratrisrinivas/detour)'
-        date: '[live demo](https://detour.lowkey-srinivas.workers.dev) | [repo](https://github.com/sivaratrisrinivas/detour)'
-        summary: Solo | Python, PyTorch, ONNX Runtime Web, Cloudflare Workers
-        highlights:
-          - 'A 3.0M-parameter diffusion model that draws a route on real city streets from noise, right in the browser. Llama 3.3 70B turns a request like "avoid the busy road" into one of three preferences (95.9% right on 97 test requests).'
-          - 'On 1,100 trips in 11 areas it never trained on, best of 4 tries gives a route a strict judge accepts about 97% of the time and follows the preference 67.7% / 66.0% (quiet / main) vs 100% for shortest-path search. One try follows about 40%.'
 
     education:
       - institution: University of Alabama at Birmingham
