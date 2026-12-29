@@ -1,8 +1,8 @@
 # In the Way demo video
 
-The In the Way card has no video yet. The slot is an HTML comment at the top of `<article class="card" id="in-the-way">` in `index.html`, so visitors see nothing empty.
+The In the Way demo video is the first element inside `<article class="card" id="in-the-way">` in `index.html`.
 
-To add the video, run these commands from the repo root, replacing `/path/to/demo.mp4` with the finished video:
+To replace the video, run these commands from the repo root, replacing `/path/to/demo.mp4` with the finished video:
 
 ```sh
 mkdir -p assets/in-the-way
@@ -12,7 +12,7 @@ ffmpeg -ss 5 -i /path/to/demo.mp4 -frames:v 1 -vf scale=1280:720:flags=lanczos -
 
 Keep the video under 5 MB; raise `-crf` if it is larger. Pick a representative timestamp for the poster in place of `5`. The command assumes a 16:9 source. If the source has a different aspect ratio, adjust the dimensions and the `#in-the-way .card-media video` rule in `css/home.css`.
 
-Replace the comment with this markup, changing the description to match the video:
+Replace the existing video figure with this markup, changing the description to match the video:
 
 ```html
                 <figure class="card-media">
@@ -23,6 +23,6 @@ Replace the comment with this markup, changing the description to match the vide
                 </figure>
 ```
 
-No CSS or JavaScript change is needed. `css/home.css` already shows both game videos in 16:9, and `js/home.js` plays every `video[data-loop]` only while it is on screen. With reduced motion, the poster stays and the visitor can press play.
+No CSS or JavaScript change is needed. `css/home.css` already shows all game videos in 16:9, and `js/home.js` plays every `video[data-loop]` only while it is on screen. With reduced motion, the poster stays and the visitor can press play.
 
 Then run `node --test`. The tests in `tests/games.test.js` check that every referenced media file exists and is small enough.

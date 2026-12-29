@@ -61,6 +61,22 @@ cv:
           - Built a command-line movie search over 5,000 films during Boot.dev's RAG course, then my own 834-query eval. Reranked RRF found the target in the top 10 91.6% of the time vs 86.3% for BM25, and plain RRF lost to BM25 alone.
           - Rewrote BM25 to score from precomputed term statistics, cutting p95 latency from 3.4 s to 5 ms.
 
+      - name: '[Are You Leaving?](https://github.com/sivaratrisrinivas/are-you-leaving)'
+        date: '[live demo](https://are-you-leaving.vercel.app) | [repo](https://github.com/sivaratrisrinivas/are-you-leaving)'
+        summary: 3D game | Next.js, Three.js, Supabase
+        highlights:
+          - 'Built a parking game: 90 seconds to take a spot in a Costco lot with all 48 stalls full, solo or in live rooms for 2 to 8 players.'
+      - name: '[In the Way](https://github.com/sivaratrisrinivas/in-the-way)'
+        date: '[live demo](https://in-the-way-delta.vercel.app) | [repo](https://github.com/sivaratrisrinivas/in-the-way)'
+        summary: 3D puzzle | JavaScript, Three.js, C, WebAssembly
+        highlights:
+          - 'Built a puzzle to get 200 people out one narrow exit; one pillar in Nightclub cuts evacuation from 53.366s to 37.386s.'
+      - name: '[Turn One](https://turn-one-zeta.vercel.app)'
+        date: '[live demo](https://turn-one-zeta.vercel.app)'
+        summary: Browser racing game | TypeScript, Next.js, HTML5 Canvas
+        highlights:
+          - 'Built a Wordle-style racing game with 6 tries a day to survive the first corner, plus 12 night tracks and a 3-life endless mode.'
+
     education:
       - institution: University of Alabama at Birmingham
         area: Computer Science

@@ -60,13 +60,12 @@ for (const g of games) {
     });
 }
 
-test("In the Way: the documented video slot is ready for a later clip", () => {
+test("In the Way: the documented demo video is on the card", () => {
     const c = card("in-the-way");
-    if (!/<video\b/.test(c.replace(/<!--[\s\S]*?-->/g, ""))) {
-        assert.match(c, /<!-- In the Way demo video slot:[\s\S]*?docs\/in-the-way-video\.md -->/);
-    }
+    assert.ok(!c.includes("In the Way demo video slot"));
+    assert.ok(c.includes('poster="assets/in-the-way/in-the-way-demo-poster.jpg"'));
+    assert.ok(c.includes('src="assets/in-the-way/in-the-way-demo.mp4" type="video/mp4"'));
     const doc = read("docs/in-the-way-video.md");
     assert.ok(doc.includes("assets/in-the-way/in-the-way-demo.mp4"));
     assert.ok(!doc.includes("\u2014"));
-    assert.match(read("css/home.css"), /#in-the-way \.card-media video/);
 });
